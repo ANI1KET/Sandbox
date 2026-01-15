@@ -1,26 +1,368 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* --bg-main: white;
+  --text-main: black; */
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  color: var(--color-foreground);
+  background-color: var(--color-background);
+}
+/* body {
+  color: var(--text-main);
+  background-color: var(--bg-main);
+} */
+
+@variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* --- Typography --- */
+  --font-sans: sans-serif;
+
+  /* Font Weights */
+  --font-weight-thin: 100;
+  --font-weight-extralight: 200;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  /* Typography Scale from Figma Screenshots */
+  --text-xs: 0.75rem; /* 12px */
+  --text-xs--line-height: 1rem;
+
+  --text-sm: 0.875rem; /* 14px */
+  --text-sm--line-height: 1.25rem;
+
+  --text-base: 1rem; /* 16px */
+  --text-base--line-height: 1.5rem;
+
+  --text-lg: 1.125rem; /* 18px */
+  --text-lg--line-height: 1.5rem;
+
+  --text-xl: 1.25rem; /* 20px */
+  --text-xl--line-height: 2rem;
+
+  --text-2xl: 1.5rem; /* 24px */
+  --text-2xl--line-height: 2.375rem;
+
+  --text-3xl: 1.875rem; /* 30px */
+  --text-3xl--line-height: 2.625rem;
+
+  --text-4xl: 2.25rem; /* 36px */
+  --text-4xl--line-height: 3.25rem;
+
+  --text-5xl: 3rem; /* 48px */
+  --text-5xl--line-height: 4.5rem;
+
+  --text-6xl: 3.75rem; /* 60px */
+  --text-6xl--line-height: 5.375rem;
+
+  --text-7xl: 4.5rem; /* 72px */
+  --text-7xl--line-height: 6.75rem;
+
+  --text-8xl: 6rem; /* 96px */
+  --text-8xl--line-height: 9rem;
+
+  --text-9xl: 8rem; /* 128px */
+  --text-9xl--line-height: 12rem;
+
+  /* --- Color Palette --- */
+  --color-white: #fefefe;
+  --color-black: #111111;
+
+  /* Gray */
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+
+  /* Primary Blue */
+  --color-primary-50: #b8caeb;
+  --color-primary-100: #a8bbdd;
+  --color-primary-200: #99accf;
+  --color-primary-300: #899dc1;
+  --color-primary-400: #798eb3;
+  --color-primary-500: #1b3360;
+  --color-primary-600: #16294d;
+  --color-primary-700: #101f3a;
+  --color-primary-800: #0b1426;
+  --color-primary-900: #080f1d;
+  --color-primary-950: #050a13;
+
+  /* Secondary Red */
+  --color-secondary-50: #f7e8ea;
+  --color-secondary-100: #f0d2d6;
+  --color-secondary-200: #e0a6ae;
+  --color-secondary-300: #d17b86;
+  --color-secondary-400: #c14f5e;
+  --color-secondary-500: #b22336;
+  --color-secondary-600: #8e1c2b;
+  --color-secondary-700: #6b1520;
+  --color-secondary-800: #470e16;
+  --color-secondary-900: #350b10;
+  --color-secondary-950: #24070b;
+
+  /* Tertiary Yellow */
+  --color-tertiary-50: #fef3ea;
+  --color-tertiary-100: #fce8d5;
+  --color-tertiary-200: #f9d1ab;
+  --color-tertiary-300: #f7ba81;
+  --color-tertiary-400: #f4a357;
+  --color-tertiary-500: #f18c2d;
+  --color-tertiary-600: #c17024;
+  --color-tertiary-700: #91541b;
+  --color-tertiary-800: #603812;
+  --color-tertiary-900: #301c09;
+  --color-tertiary-950: #180e05;
+
+  /*  */
+  /*  */
+  /*  */
+  /*  */
+  /*  */
+  /* DONE */
+  /* --- Button Radius --- */
+  --radius-btn-base: 6px;
+
+  /* --- Button Spacing (Padding) --- */
+  --spacing-btn-padding-xs: 8px;
+  --spacing-btn-padding-sm: 12px;
+  --spacing-btn-padding-md: 16px;
+  /* --spacing-btn-padding-lg: 24px; */
+  --spacing-btn-padding-xl: 32px;
+
+  /* --- Button Dimensions --- */
+  --spacing-btn-h-xs: 32px;
+  --spacing-btn-h-sm: 36px;
+  --spacing-btn-h-def: 40px;
+  --spacing-btn-h-lg: 44px;
+
+  /* --- Button Functional Colors --- */
+  /* Primary */
+  --color-btn-primary: var(--color-primary-500);
+  --color-btn-primary-hover: var(--color-primary-600);
+  /* Secondary */
+  --color-btn-secondary: var(--color-gray-100);
+  --color-btn-secondary-hover: var(--color-gray-50);
+  /* Destructive */
+  --color-btn-destructive: #ef4444;
+  --color-btn-destructive-hover: #f87171;
+  /* Outline */
+  --color-btn-outline-border: var(--color-gray-200);
+  --color-btn-outline-hover: var(--color-gray-100);
+
+  /* Select */
+  --color-select-border: var(--color-gray-200);
+
+  /* Accordion */
+  --color-border-accordion: hsla(240, 5%, 92%, 1);
+  --color-hover-accordion: var(--color-gray-100);
+  /* END */
+  /*  */
+  /*  */
+  /*  */
+  /*  */
+  /*  */
+
+  /* --- Unified Alert & Badge Colors --- */
+  /* Shared to prevent redundancy as requested */
+  /* Light */
+  --color-alert-default: var(--color-gray-950);
+  --color-alert-default-bg: var(--color-gray-50);
+  --color-alert-default-br: var(--color-gray-100);
+
+  --color-alert-success: #16a34a;
+  --color-alert-success-bg: #f0fdf4;
+  --color-alert-success-br: #dcfce7;
+
+  --color-alert-warning: #ca8a04;
+  --color-alert-warning-bg: #fefce8;
+  --color-alert-warning-br: #fef9c3;
+
+  --color-alert-destructive: #dc2626;
+  --color-alert-destructive-bg: #fef2f2;
+  --color-alert-destructive-br: #fee2e2;
+
+  --color-alert-info: #2563eb;
+  --color-alert-info-bg: #eff6ff;
+  --color-alert-info-br: #dbeafe;
+
+  /* Dark */
+  --color-alert-dark-default: var(--color-gray-50);
+  --color-alert-dark-default-bg: var(--color-gray-950);
+  --color-alert-dark-default-br: var(--color-gray-100);
+
+  --color-alert-dark-success: #86efac;
+  --color-alert-dark-success-bg: #052e16;
+  --color-alert-dark-success-br: #14532d;
+
+  --color-alert-dark-warning: #facc15;
+  --color-alert-dark-warning-bg: #422006;
+  --color-alert-dark-warning-br: #66380f;
+
+  --color-alert-dark-destructive: #ef4444;
+  --color-alert-dark-destructive-bg: #450a0a;
+  --color-alert-dark-destructive-br: #b91c1c;
+
+  --color-alert-dark-info: #eff6ff;
+  --color-alert-dark-info-bg: #2563eb;
+  --color-alert-dark-info-br: #dbeafe;
+
+  /* --- Component Dimensions --- */
+  --radius-alert: 8px;
+  --spacing-alert-padding-md: 16px;
+  /*  */
+  /*  */
+  /*  */
+
+  /* --- Alert Dialog Dimensions --- */
+  --radius-dialog: 8px;
+  --spacing-dialog-w: 512px;
+  --spacing-dialog-h: 176px;
+  /* --- Functional Colors for Dark Mode --- */
+  --color-dialog-bg-light: #ffffff;
+  --color-dialog-bg-dark: var(--color-gray-950);
+  --color-dialog-border-dark: var(--color-gray-800);
+  --color-dialog-border-light: var(--color-gray-200);
+  /* --- Precise Shadows --- */
+  --shadow-dialog: 0px 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0px 4px 6px -4px rgba(0, 0, 0, 0.1);
+
+  /* --- Shadcn Functional Variables Mapping --- */
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-gray-950);
+
+  --color-card: var(--color-white);
+  --color-card-foreground: var(--color-gray-950);
+  --color-popover: var(--color-white);
+  --color-popover-foreground: var(--color-gray-950);
+
+  --color-primary: var(--color-primary-500);
+  --color-primary-foreground: var(--color-white);
+
+  --color-secondary: var(--color-gray-100);
+  --color-secondary-foreground: var(--color-gray-900);
+
+  --color-muted: var(--color-gray-100);
+  --color-muted-foreground: var(--color-gray-500);
+
+  --color-accent: var(--color-gray-100);
+  --color-accent-foreground: var(--color-gray-900);
+
+  --color-destructive: var(--color-secondary-500);
+  --color-destructive-foreground: var(--color-white);
+
+  --color-input: var(--color-gray-200);
+  --color-border: var(--color-gray-200);
+  --color-ring: var(--color-gray-400);
+
+  --color-sidebar: var(--color-white);
+  --color-sidebar-border: var(--color-gray-200);
+  --color-sidebar-foreground: var(--color-gray-950);
+  --color-sidebar-primary: var(--color-primary-500);
+
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+.dark {
+  /* --bg-main: black;
+  --text-main: white; */
+
+  --color-background: var(--color-gray-950);
+  --color-foreground: var(--color-gray-50);
+
+  --color-card: var(--color-gray-900);
+  --color-card-foreground: var(--color-gray-50);
+  --color-popover: var(--color-gray-900);
+  --color-popover-foreground: var(--color-gray-50);
+
+  --color-primary: var(--color-primary-500);
+  --color-primary-foreground: var(--color-gray-950);
+
+  --color-secondary: var(--color-gray-800);
+  --color-secondary-foreground: var(--color-gray-50);
+
+  --color-muted: var(--color-gray-800);
+  --color-muted-foreground: var(--color-gray-400);
+
+  --color-accent: var(--color-gray-800);
+  --color-accent-foreground: var(--color-gray-100);
+
+  --color-border: var(--color-gray-800);
+  --color-input: var(--color-gray-800);
+  --color-ring: var(--color-gray-500);
+
+  --color-sidebar: var(--color-gray-950);
+  --color-sidebar-border: var(--color-gray-800);
+  --color-sidebar-foreground: var(--color-gray-50);
+  --color-sidebar-primary: var(--color-primary-400);
+
+  /* Accordion */
+  --color-hover-accordion: #27272a;
+  --color-border-accordion: hsla(240, 5%, 96%, 1);
+
+  /* Button */
+  /* Outline */
+  --color-btn-outline-hover: var(--color-gray-800);
+  --color-btn-outline-border: var(--color-gray-700);
+
+  /* Select */
+  --color-select-border: #27272a;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
+
+.active {
+  @apply bg-primary text-background relative;
+}
+
+/* --- Utilities & Custom Classes --- */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
 }
